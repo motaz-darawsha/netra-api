@@ -1,0 +1,37 @@
+{
+  "version": 2,
+  "skills": {
+    "code-reviewing": {
+      "source": "alexandru/skills",
+      "commit": "7280ee74f91e101ba406be36dcd86279e2910a70",
+      "sourceType": "github",
+      "skillPath": "skills/engineering/code-reviewing/SKILL.md",
+      "computedHash": "f511b99af6eb6374d4d8928bf899ddd7454a3a9efc4f42bfff91d4e62f01501a",
+      "installMode": "copy"
+    },
+    "security-testing": {
+      "source": "naodeng/awesome-qa-skills",
+      "commit": "2dfe0f10badb26dd13313d9b1009f18c01f81c02",
+      "sourceType": "github",
+      "skillPath": "skills/en/testing-types/security-testing/SKILL.md",
+      "computedHash": "bc4aadec86295898e0f6c1e4c9bc38f834babdb0a7db05e90a61c1a920e282c2",
+      "installMode": "copy"
+    },
+    "testing": {
+      "source": "tartinerlabs/skills",
+      "commit": "eff275de8e0e339ada79c51234d377d81c10e2df",
+      "sourceType": "github",
+      "skillPath": "plugins/tooling/skills/testing/SKILL.md",
+      "computedHash": "b687fd4786bc9b15bfc9da88de9697622e42aa9a061d4dc25653b152a5cbc1e0",
+      "installMode": "copy"
+    },
+    "threat-modeling": {
+      "source": "j4flmao/agent-skills",
+      "commit": "bee4cfce58544ee4cb602cd12a4be61ee8956886",
+      "sourceType": "github",
+      "skillPath": "skills/security/threat-modeling/SKILL.md",
+      "computedHash": "1a2d3eba1bd456b82fdd8b503537f5da16a746384ea97722c82f8acafb433952",
+      "installMode": "copy"
+    }
+  }
+}

@@ -1,0 +1,6 @@
+name: Netra
+version: '${version}'
+main: io.github.motazdarawsha.netra.paper.NetraPaperPlugin
+api-version: '1.21.11'
+author: motazdarawsha
+description: Authenticated read-only REST API for Paper server status and online players

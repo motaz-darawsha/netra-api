@@ -1,0 +1,278 @@
+openapi: 3.1.0
+info:
+  title: Netra API
+  version: 1.0.0
+  license:
+    name: Apache-2.0
+    url: https://www.apache.org/licenses/LICENSE-2.0.html
+  description: >-
+    Authenticated, read-only status and online-player API for standalone Paper servers and
+    Velocity proxies. Velocity backend health is a cached server-list ping, not a full
+    application-health guarantee. Performance metrics are out of scope for v1. Unknown
+    routes beneath /api/v1 return the generic 404 error response. All request-size and
+    server-error responses are generic and do not reveal secrets or stack traces.
+servers:
+  - url: http://127.0.0.1:8765
+    description: Local Paper default; remote use requires operator-managed TLS.
+  - url: http://127.0.0.1:8766
+    description: Local Velocity default; remote use requires operator-managed TLS.
+security:
+  - BearerAuth: []
+paths:
+  /health/live:
+    get:
+      summary: Check HTTP listener liveness
+      operationId: live
+      security: []
+      responses:
+        '200':
+          description: Minimal liveness response without sensitive state.
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/HealthLive'}
+        '405': {$ref: '#/components/responses/MethodNotAllowed'}
+        '413': {$ref: '#/components/responses/RequestTooLarge'}
+  /health/ready:
+    get:
+      summary: Check initial snapshot readiness
+      operationId: ready
+      security: []
+      responses:
+        '200':
+          description: Initial snapshot is available.
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/HealthReady'}
+        '405': {$ref: '#/components/responses/MethodNotAllowed'}
+        '413': {$ref: '#/components/responses/RequestTooLarge'}
+        '503':
+          description: Initial snapshot is unavailable.
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/HealthNotReady'}
+  /api/v1/status:
+    get:
+      summary: Get server or network status
+      operationId: getStatus
+      responses:
+        '200': {$ref: '#/components/responses/Success'}
+        '400': {$ref: '#/components/responses/BadRequest'}
+        '401': {$ref: '#/components/responses/Unauthorized'}
+        '405': {$ref: '#/components/responses/MethodNotAllowed'}
+        '413': {$ref: '#/components/responses/RequestTooLarge'}
+        '429': {$ref: '#/components/responses/RateLimited'}
+        '500': {$ref: '#/components/responses/InternalServerError'}
+        '503': {$ref: '#/components/responses/NotReady'}
+  /api/v1/server:
+    get:
+      summary: Get local Paper server metadata
+      operationId: getPaperServer
+      description: Paper edition only; the Velocity edition returns 404 for this route.
+      responses:
+        '200': {$ref: '#/components/responses/Success'}
+        '400': {$ref: '#/components/responses/BadRequest'}
+        '401': {$ref: '#/components/responses/Unauthorized'}
+        '404': {$ref: '#/components/responses/NotFound'}
+        '405': {$ref: '#/components/responses/MethodNotAllowed'}
+        '413': {$ref: '#/components/responses/RequestTooLarge'}
+        '429': {$ref: '#/components/responses/RateLimited'}
+        '500': {$ref: '#/components/responses/InternalServerError'}
+        '503': {$ref: '#/components/responses/NotReady'}
+  /api/v1/players:
+    get:
+      summary: List online players with pagination
+      operationId: listPlayers
+      parameters:
+        - {in: query, name: limit, schema: {type: integer, minimum: 1, maximum: 100, default: 50}}
+        - {in: query, name: offset, schema: {type: integer, minimum: 0, maximum: 100000, default: 0}}
+      responses:
+        '200': {$ref: '#/components/responses/Success'}
+        '400': {$ref: '#/components/responses/BadRequest'}
+        '401': {$ref: '#/components/responses/Unauthorized'}
+        '405': {$ref: '#/components/responses/MethodNotAllowed'}
+        '413': {$ref: '#/components/responses/RequestTooLarge'}
+        '429': {$ref: '#/components/responses/RateLimited'}
+        '500': {$ref: '#/components/responses/InternalServerError'}
+        '503': {$ref: '#/components/responses/NotReady'}
+  /api/v1/players/{uuid}:
+    get:
+      summary: Get one currently online player
+      operationId: getOnlinePlayer
+      parameters:
+        - {in: path, name: uuid, required: true, schema: {type: string, format: uuid}}
+      responses:
+        '200': {$ref: '#/components/responses/Success'}
+        '400': {$ref: '#/components/responses/BadRequest'}
+        '401': {$ref: '#/components/responses/Unauthorized'}
+        '404': {$ref: '#/components/responses/NotFound'}
+        '405': {$ref: '#/components/responses/MethodNotAllowed'}
+        '413': {$ref: '#/components/responses/RequestTooLarge'}
+        '429': {$ref: '#/components/responses/RateLimited'}
+        '500': {$ref: '#/components/responses/InternalServerError'}
+        '503': {$ref: '#/components/responses/NotReady'}
+  /api/v1/servers:
+    get:
+      summary: List registered Velocity backends
+      operationId: listServers
+      description: Velocity edition only. Does not reveal backend addresses.
+      responses:
+        '200': {$ref: '#/components/responses/Success'}
+        '400': {$ref: '#/components/responses/BadRequest'}
+        '401': {$ref: '#/components/responses/Unauthorized'}
+        '405': {$ref: '#/components/responses/MethodNotAllowed'}
+        '413': {$ref: '#/components/responses/RequestTooLarge'}
+        '429': {$ref: '#/components/responses/RateLimited'}
+        '500': {$ref: '#/components/responses/InternalServerError'}
+        '503': {$ref: '#/components/responses/NotReady'}
+  /api/v1/servers/{serverName}:
+    get:
+      summary: Get one registered backend
+      operationId: getServer
+      parameters:
+        - {in: path, name: serverName, required: true, schema: {type: string, pattern: '^[A-Za-z0-9_-]{1,64}$'}}
+      responses:
+        '200': {$ref: '#/components/responses/Success'}
+        '400': {$ref: '#/components/responses/BadRequest'}
+        '401': {$ref: '#/components/responses/Unauthorized'}
+        '404': {$ref: '#/components/responses/NotFound'}
+        '405': {$ref: '#/components/responses/MethodNotAllowed'}
+        '413': {$ref: '#/components/responses/RequestTooLarge'}
+        '429': {$ref: '#/components/responses/RateLimited'}
+        '500': {$ref: '#/components/responses/InternalServerError'}
+        '503': {$ref: '#/components/responses/NotReady'}
+  /api/v1/servers/{serverName}/players:
+    get:
+      summary: List proxy-connected players on a backend
+      operationId: listServerPlayers
+      parameters:
+        - {in: path, name: serverName, required: true, schema: {type: string, pattern: '^[A-Za-z0-9_-]{1,64}$'}}
+        - {in: query, name: limit, schema: {type: integer, minimum: 1, maximum: 100, default: 50}}
+        - {in: query, name: offset, schema: {type: integer, minimum: 0, maximum: 100000, default: 0}}
+      responses:
+        '200': {$ref: '#/components/responses/Success'}
+        '400': {$ref: '#/components/responses/BadRequest'}
+        '401': {$ref: '#/components/responses/Unauthorized'}
+        '404': {$ref: '#/components/responses/NotFound'}
+        '405': {$ref: '#/components/responses/MethodNotAllowed'}
+        '413': {$ref: '#/components/responses/RequestTooLarge'}
+        '429': {$ref: '#/components/responses/RateLimited'}
+        '500': {$ref: '#/components/responses/InternalServerError'}
+        '503': {$ref: '#/components/responses/NotReady'}
+  /api/v1/servers/{serverName}/health:
+    get:
+      summary: Get cached backend ping health
+      operationId: getServerHealth
+      description: A successful server-list ping is not a full backend application-health guarantee.
+      parameters:
+        - {in: path, name: serverName, required: true, schema: {type: string, pattern: '^[A-Za-z0-9_-]{1,64}$'}}
+      responses:
+        '200': {$ref: '#/components/responses/Success'}
+        '400': {$ref: '#/components/responses/BadRequest'}
+        '401': {$ref: '#/components/responses/Unauthorized'}
+        '404': {$ref: '#/components/responses/NotFound'}
+        '405': {$ref: '#/components/responses/MethodNotAllowed'}
+        '413': {$ref: '#/components/responses/RequestTooLarge'}
+        '429': {$ref: '#/components/responses/RateLimited'}
+        '500': {$ref: '#/components/responses/InternalServerError'}
+        '503': {$ref: '#/components/responses/NotReady'}
+components:
+  securitySchemes:
+    BearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: opaque API key
+  schemas:
+    HealthLive:
+      type: object
+      required: [status]
+      properties:
+        status: {const: ok}
+    HealthReady:
+      type: object
+      required: [status]
+      properties:
+        status: {const: ready}
+    HealthNotReady:
+      type: object
+      required: [status]
+      properties:
+        status: {const: not_ready}
+    SuccessEnvelope:
+      type: object
+      required: [meta, data]
+      properties:
+        meta:
+          type: object
+          required: [apiVersion, observedAt, generatedAt, dataAgeMs, freshness]
+          properties:
+            apiVersion: {const: v1}
+            observedAt: {type: string, format: date-time}
+            generatedAt: {type: string, format: date-time}
+            dataAgeMs: {type: integer, minimum: 0}
+            freshness: {type: string, enum: [FRESH, STALE]}
+        data:
+          type: object
+          additionalProperties: true
+    ApiError:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: object
+          required: [code, message, requestId]
+          properties:
+            code: {type: string}
+            message: {type: string}
+            requestId: {type: string, format: uuid}
+  responses:
+    Success:
+      description: Successful response containing an immutable snapshot-derived payload.
+      content:
+        application/json:
+          schema: {$ref: '#/components/schemas/SuccessEnvelope'}
+    BadRequest:
+      description: Invalid query or path parameter.
+      content:
+        application/json:
+          schema: {$ref: '#/components/schemas/ApiError'}
+    Unauthorized:
+      description: Missing or invalid bearer token.
+      content:
+        application/json:
+          schema: {$ref: '#/components/schemas/ApiError'}
+    NotFound:
+      description: Unknown route, player UUID, or registered server.
+      content:
+        application/json:
+          schema: {$ref: '#/components/schemas/ApiError'}
+    MethodNotAllowed:
+      description: Only GET is allowed.
+      headers:
+        Allow:
+          schema: {type: string, const: GET}
+      content:
+        application/json:
+          schema: {$ref: '#/components/schemas/ApiError'}
+    RequestTooLarge:
+      description: Request target, headers, or request body exceeds the accepted limits.
+      content:
+        application/json:
+          schema: {$ref: '#/components/schemas/ApiError'}
+    RateLimited:
+      description: Authenticated request rate limit exceeded; Retry-After is supplied.
+      headers:
+        Retry-After:
+          schema: {type: integer, minimum: 1}
+      content:
+        application/json:
+          schema: {$ref: '#/components/schemas/ApiError'}
+    InternalServerError:
+      description: Unexpected internal error; details are not disclosed to clients.
+      content:
+        application/json:
+          schema: {$ref: '#/components/schemas/ApiError'}
+    NotReady:
+      description: Initial snapshot is not available.
+      content:
+        application/json:
+          schema: {$ref: '#/components/schemas/ApiError'}

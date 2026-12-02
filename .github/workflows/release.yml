@@ -1,0 +1,37 @@
+name: Release readiness (no publication)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  release-gate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Require completed release sign-off
+        run: |
+          if ! grep -Fqx 'VERDICT: READY' docs/reviews/RELEASE-GATE.md; then
+            echo 'Release blocked: docs/reviews/RELEASE-GATE.md is not marked READY.' >&2
+            exit 1
+          fi
+      - name: Install supported JDK toolchains
+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: |
+            21
+            25
+          verify-signature: true
+          cache: gradle
+      - name: Build and test release artifacts
+        run: ./gradlew --no-daemon --no-build-cache clean build
+      - name: Produce local checksums
+        run: |
+          mkdir -p build/release
+          find core/build/libs paper-1_21/build/libs paper-26/build/libs velocity/build/libs -name '*.jar' -type f -exec cp {} build/release/ \;
+          (cd build/release && sha256sum *.jar | tee SHA256SUMS)

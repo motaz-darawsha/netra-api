@@ -1,0 +1,5 @@
+[versions]
+paper-1-21-api = "1.21.11-R0.1-SNAPSHOT"
+paper-26-api = "26.1.2.build.74-stable"
+velocity-api = "4.3.1"
+junit = "5.14.4"

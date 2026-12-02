@@ -1,0 +1,4 @@
+http:
+  bind-address: "127.0.0.1"
+  port: 8765
+  snapshot-interval-seconds: 2
