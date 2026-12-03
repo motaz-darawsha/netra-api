@@ -20,6 +20,12 @@ Verified 2026-11-30. Sources were checked before dependency/version selection.
 
 Exact endpoint values and observed checksums are recorded in `COMPATIBILITY.md`. Maven dependency resolution and test-server runtime verification are tracked separately from source inspection.
 
+## Dependency verification sources (2026-12-03)
+
+- Gradle 9.9.3 dependency locking, including project-scoped `ignoredDependencies`: https://docs.gradle.org/9.9.3/userguide/dependency_locking.html
+- The 19 dependency-metadata hashes added after the first hosted CI run were calculated from artifacts under Maven Central's `https://repo.maven.apache.org/maven2/` and matched the repository's published `.sha256` sidecars where available. Four artifacts had no SHA-256 sidecar; their bytes were compared exactly with `https://maven-central.storage-download.googleapis.com/maven2/` before recording the calculated SHA-256 values in `gradle/verification-metadata.xml`.
+- Gradle verification metadata docs: https://docs.gradle.org/9.9.3/userguide/dependency_verification.html
+
 
 ## Sources re-checked during final review (2026-11-30)
 
