@@ -1,4 +1,4 @@
-# Implementation status (2026-12-02)
+# Implementation status (2026-12-03)
 
 | Milestone | Status | Evidence / blockers |
 |---|---|---|
@@ -9,6 +9,6 @@
 | M4 Velocity edition | PASS for listed API smoke | Netra Velocity 4.3.1 build 45 / Java 25 loaded and passed loopback API/backend-registry/cached OFFLINE checks. No backend login or modern forwarding handshake. |
 | M5 runtime matrix | PARTIAL | Listed Paper and Velocity server runs succeeded. Real player join, Paper player-list population, forwarding handshake, and live backend transitions remain NOT RUN. |
 | M6 QA/red-team/performance | PARTIAL | Static/code/red-team reports are available; a single eight-second loopback HTTP measurement completed after the Netra rename. DAST, fuzzing, sustained load/soak, tick impact, and comprehensive dependency vulnerability/license audit are NOT RUN. |
-| M7 release/GitHub | PARTIAL | Apache-2.0 is included. The public repository is named `netra-api` and has the project description and topics set. No tag, binary release, or hosted CI run exists. Maintainer approval remains required. |
+| M7 release/GitHub | PARTIAL | Apache-2.0 is included. The public repository is named `netra-api` and has the project description and topics set. Hosted CI run 47030499268 passed on `b15e05f` (build/test and OpenAPI validation). No tag or binary release exists; maintainer approval remains required. |
 
 **Release verdict: NOT READY.** See `docs/reviews/RELEASE-GATE.md` for open gates. Local server binaries, JDKs, EULA files, worlds, API keys, and Velocity forwarding secrets must remain outside Git.

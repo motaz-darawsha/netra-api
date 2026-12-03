@@ -1,6 +1,6 @@
 # Defensive red-team review — Netra API
 
-**Updated:** 2026-12-02. The independent source review was performed before the project rename. On this date, the clean build, Paper/Velocity loopback smoke tests, API lint, and bounded HTTP measurement were rerun against Netra artifacts. The rename changed package, class, artifact, descriptor, and plugin-ID names; no API behavior was intentionally changed. No fresh independent source review, DAST, or adversarial runtime campaign was performed after the rename. All runtime tests used isolated local servers; no public address or third party was tested, and no secret values were disclosed.
+**Updated:** 2026-12-03. The independent source review was performed before the project rename. On 2026-12-02, the clean build, Paper/Velocity loopback smoke tests, API lint, and bounded HTTP measurement were rerun against Netra artifacts. The rename changed package, class, artifact, descriptor, and plugin-ID names; no API behavior was intentionally changed. No fresh independent source review, DAST, or adversarial runtime campaign was performed after the rename. Hosted CI run [47030499268](https://github.com/motaz-darawsha/netra-api/actions/runs/47030499268) passed build/test and OpenAPI validation on `b15e05f`; these checks are not a security assessment. All runtime tests used isolated local servers; no public address or third party was tested, and no secret values were disclosed.
 
 ## Current conclusion
 
@@ -41,4 +41,4 @@ One eight-second loopback measurement was run after the rename. It recorded 23,9
 
 ## Not performed
 
-DAST, fuzzing, slow-client tests, queue/worker saturation, soak or long-duration load, and tick/MSPT measurement were not performed. No Minecraft player connected; there was no modern forwarding handshake to Paper, live backend login, or complete OFFLINE/ONLINE/STALE transition test. A comprehensive dependency vulnerability/license audit and hosted CI run were not performed. This report is not security sign-off; the release gate remains **NOT READY**.
+DAST, fuzzing, slow-client tests, queue/worker saturation, soak or long-duration load, and tick/MSPT measurement were not performed. No Minecraft player connected; there was no modern forwarding handshake to Paper, live backend login, or complete OFFLINE/ONLINE/STALE transition test. A comprehensive dependency vulnerability/license audit was not performed. Hosted CI run 47030499268 passed build/test and OpenAPI validation only; it did not perform these missing security or integration checks. This report is not security sign-off; the release gate remains **NOT READY**.
