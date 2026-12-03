@@ -32,7 +32,7 @@ import java.util.concurrent.atomic.AtomicInteger;
 import org.slf4j.Logger;
 
 /** Velocity-only edition. Backends are discovered from the proxy registry; no Paper plugin is required. */
-@Plugin(id = "netra", name = "Netra", version = "0.1.0-SNAPSHOT", description = "Authenticated read-only network status API")
+@Plugin(id = "netra", name = "Netra", version = "1.0.0", description = "Authenticated read-only network status API")
 public final class NetraVelocityPlugin {
     private final ProxyServer proxy;
     private final Logger logger;

@@ -2,7 +2,7 @@ plugins { base }
 
 allprojects {
     group = "io.github.motazdarawsha.netra"
-    version = providers.gradleProperty("releaseVersion").orElse("0.1.0-SNAPSHOT").get()
+    version = providers.gradleProperty("releaseVersion").orElse("1.0.0").get()
 }
 
 subprojects {

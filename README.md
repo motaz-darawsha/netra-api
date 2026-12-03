@@ -2,9 +2,9 @@
 
 Read-only REST API plugins for Paper and Velocity Minecraft servers. The Paper edition exposes status and currently online players from one server. The Velocity edition runs on the proxy and discovers its registered backend servers; it does not require installing the Paper edition on those backends.
 
-Source: [GitHub repository](https://github.com/motaz-darawsha/netra-api).
+Source: [GitHub repository](https://github.com/motaz-darawsha/netra-api). Documentation: [English](https://motaz-darawsha.github.io/netra-api-docs/) · [العربية](https://motaz-darawsha.github.io/netra-api-docs/ar/).
 
-Netra is an early-stage project. The source can be built locally, but there is no tagged or binary release. The release gate remains **NOT READY**: the current build and limited loopback smoke tests do not establish full player connectivity, modern forwarding, backend login, security-test coverage, or production readiness. See [`docs/IMPLEMENTATION-STATUS.md`](docs/IMPLEMENTATION-STATUS.md), [`docs/COMPATIBILITY.md`](docs/COMPATIBILITY.md), and [`docs/reviews/RELEASE-GATE.md`](docs/reviews/RELEASE-GATE.md).
+Netra 1.0.0 is a limited preview, not a production-ready release. CI passes for the current source, but limited loopback smoke tests do not establish full player connectivity, modern forwarding, backend login, security-test coverage, or production readiness. The release gate remains **NOT READY**. See [`docs/IMPLEMENTATION-STATUS.md`](docs/IMPLEMENTATION-STATUS.md), [`docs/COMPATIBILITY.md`](docs/COMPATIBILITY.md), and [`docs/reviews/RELEASE-GATE.md`](docs/reviews/RELEASE-GATE.md).
 
 ## Modules and artifacts
 
@@ -25,7 +25,7 @@ A Bearer token authenticates but does not encrypt traffic. Keep the listener on 
 
 As of 2026-12-02, a clean Gradle build completed on Java 21 and 25, with 14 JUnit tests and no failures, errors, or skipped tests. Redocly lint passed for `docs/openapi.yaml`. Netra-built artifacts passed limited loopback smoke checks on Paper 1.21.11/Java 21; Paper 26.1.2 and 26.3/Java 25; and Velocity 4.3.1/Java 25.
 
-No Minecraft player joined during these tests. A modern forwarding handshake, player-list population from a real client, live backend login and health transitions, DAST, fuzzing, slow-client/queue saturation, soak testing, tick-impact measurement, comprehensive dependency vulnerability/license review, and hosted CI remain unverified. Do not describe Netra as production-ready. Full details and the measured versions are in [`docs/TESTING.md`](docs/TESTING.md) and [`docs/reviews/RELEASE-GATE.md`](docs/reviews/RELEASE-GATE.md).
+No Minecraft player joined during these tests. A modern forwarding handshake, player-list population from a real client, live backend login and health transitions, DAST, fuzzing, slow-client/queue saturation, soak testing, tick-impact measurement, comprehensive dependency vulnerability/license review, and additional security coverage remain incomplete. The previously hosted CI build and OpenAPI checks passed on the prior source revision; a new CI run is required for this release commit. Do not describe Netra as production-ready. Full details and the measured versions are in [`docs/TESTING.md`](docs/TESTING.md) and [`docs/reviews/RELEASE-GATE.md`](docs/reviews/RELEASE-GATE.md).
 
 ## Build
 

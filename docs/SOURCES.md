@@ -39,3 +39,12 @@ Exact endpoint values and observed checksums are recorded in `COMPATIBILITY.md`.
 - GitHub Actions official release pages used for immutable CI pins: https://github.com/actions/checkout/releases (v7.0.1, `3d3c42e5aac5ba805825da76410c181273ba90b1`); https://github.com/actions/setup-java/releases (v6.3.0, `d1374f8ac74474200d16ef8ecee22c7ae7a51880`); https://github.com/actions/setup-node/releases/tag/v7.1.0 (v7.1.0, `949feb2413d6458794dcd2491c4babbbce0c15c1`).
 
 OpenAPI 3.1 lint was rerun with Redocly CLI 2.86.0 on 2026-12-02 after the Netra rename; its result is summarized in `docs/TESTING.md`. Raw terminal output is intentionally not committed. Runtime details and resulting limits are recorded in `docs/SECURITY.md` and `docs/COMPATIBILITY.md`.
+
+
+## Documentation site and visual identity (2026-12-03)
+
+- Bilingual Netra documentation is published from the separate `motaz-darawsha/netra-api-docs` repository: https://motaz-darawsha.github.io/netra-api-docs/ and https://motaz-darawsha.github.io/netra-api-docs/ar/.
+- User-selected visual reference: https://raw.githubusercontent.com/VoltAgent/awesome-design-md/refs/heads/main/design-md/apple/DESIGN.md ; independent adaptation only, not Apple-affiliated. Reference repository license: https://github.com/VoltAgent/awesome-design-md/blob/main/LICENSE .
+- Frontend design skill source used from skills.sh: https://github.com/anthropics/skills/tree/main/skills/frontend-design .
+- Official PaperMC and Velocity logomark use terms: https://docs.papermc.io/misc/assets/ . The docs site uses neither project's logo.
+- GitHub Pages custom workflow guidance: https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages .
