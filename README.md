@@ -1,6 +1,15 @@
-# Netra API
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset=".github/assets/netra-logo-bone.png">
+    <img src=".github/assets/netra-logo-ink.png" width="320" alt="Netra — live network intelligence">
+  </picture>
+</p>
 
-Read-only REST API plugins for Paper and Velocity Minecraft servers. The Paper edition exposes status and currently online players from one server. The Velocity edition runs on the proxy and discovers its registered backend servers; it does not require installing the Paper edition on those backends.
+<h1 align="center">Netra API</h1>
+
+<p align="center">Read-only REST API plugins for Paper and Velocity Minecraft servers.</p>
+
+The Paper edition exposes status and currently online players from one server. The Velocity edition runs on the proxy and discovers its registered backend servers; it does not require installing the Paper edition on those backends.
 
 Source: [GitHub repository](https://github.com/motaz-darawsha/netra-api). Documentation: [English](https://motaz-darawsha.github.io/netra-api-docs/) · [العربية](https://motaz-darawsha.github.io/netra-api-docs/ar/).
 
@@ -48,4 +57,4 @@ The local Paper and Velocity smoke scripts are in `dev-environment/scripts/`. Th
 
 The normative v1 contract is [`docs/openapi.yaml`](docs/openapi.yaml). Operator guidance is in [`docs/API.md`](docs/API.md), with error handling and response semantics in [`docs/TESTING.md`](docs/TESTING.md). TPS/MSPT metrics and write operations are outside the scope of v1.
 
-The project is licensed under Apache-2.0; see [`LICENSE`](LICENSE).
+The project is licensed under Apache-2.0; see [`LICENSE`](LICENSE). The Netra name and eye mark are brand assets of the project and are not granted for reuse as a separate identity.
